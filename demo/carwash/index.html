@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автомойка «Пенка»</title>
+<meta name="claude:search" content="Демо-сайт автомойки на русском: лендинг с онлайн-записью и расчётом цены. Посетитель двигает ползунок и отмывает нарисованную машину, выбирает кузов, услугу, дополнения, день и время, видит сумму и отправляет заявку в WhatsApp. Яркий голубой экран, красная машина, белая пена. Car wash landing page, booking form, price calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08222f);--ink:light-dark(#08222f,#f1f9fd);--soft:light-dark(#4a626e,#a9c4d0);--line:light-dark(#bdd3de,#2f5263);--pick:light-dark(#d9f1fd,#12455c);--sky:light-dark(#4fc0f5,#0a5f88);--floor:light-dark(#2494cb,#07425f);--red:#d92b1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.sum{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:18px;line-height:1.3}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.top{background:var(--sky);padding-top:0;padding-bottom:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+.logo{font-size:22px;font-weight:700;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;padding-block:24px 36px}
+.hero p{margin:18px 0 26px;font-size:19px;max-width:30em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:99px;background:var(--red);color:#fff;font:600 17px/1.2 "Golos Text",sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#b92013}.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wash{--p:46%;position:relative;padding-bottom:84px}
+.wash>svg{display:block;width:100%;height:auto;position:relative}
+.wash>.clean{position:absolute;inset:0 0 auto;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.foam{position:absolute;top:0;bottom:84px;left:var(--p);width:15%;transform:translateX(-50%)}.foam svg{width:100%;height:100%;display:block}
+.wash label{position:absolute;inset:auto 0 12px;text-align:center;font-size:15px;font-weight:500}
+input[type=range]{display:block;width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:ew-resize}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:#fff}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:var(--red);border:4px solid #fff}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--red);border:4px solid #fff}
+.car{--body:#e2321f;--shade:#b31f12;--glass:#17394a;--shine:#ffffffb0;--rim:#e4eef3}
+.dirty{--body:#a2604a;--shade:#7b4a39;--glass:#5a5a50;--shine:#ffffff00;--rim:#8d8172}.clean{--mud:none}
+form{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px 56px;align-items:start;margin-top:30px}
+fieldset{border:0;padding:0;margin:0 0 32px}legend{padding:0;margin-bottom:12px;font-weight:600;font-size:19px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative;display:flex}.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:block;padding:10px 18px;min-height:46px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line);width:100%}
+.opt small{display:block;font-size:14px;color:var(--soft)}
+.opt input:hover+span{box-shadow:inset 0 0 0 2px var(--ink)}
+.opt input:checked+span{background:var(--pick);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.opt input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.opt input:disabled{cursor:default}.opt input:disabled+span{opacity:.4;text-decoration:line-through;box-shadow:inset 0 0 0 1.5px var(--line)}
+#svc{display:grid;gap:10px}#svc .opt span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 20px}
+#svc b:last-of-type{white-space:nowrap}#svc small{grid-column:1/-1;font-size:15px}
+#time{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}#time span{text-align:center;padding-inline:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two label{font-size:15px;font-weight:500}
+.two input{display:block;width:100%;height:50px;margin-top:6px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit}
+aside{position:sticky;top:20px;background:var(--sky);border-radius:24px;padding:26px;display:grid;gap:14px}
+.sum{font-size:34px;font-weight:700;white-space:nowrap}#list{white-space:pre-line}aside small{font-size:14px;line-height:1.45}
+.steps{background:var(--red);color:#fff}.steps ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}.steps h3{margin-bottom:8px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
+details{border-bottom:1.5px solid var(--line)}summary{padding:16px 0;font-weight:600;cursor:pointer}details p{padding-bottom:18px;color:var(--soft)}
+.info h2{margin-bottom:18px}dl{margin:0;display:grid;gap:16px}dt{font-size:15px;color:var(--soft)}dd{margin:0;font-size:20px;font-weight:600}
+footer{background:var(--sky);font-size:15px;padding-block:24px!important}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:12px}form{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:600px){.steps ol,.info,.two{grid-template-columns:minmax(0,1fr)}nav a:not(.logo){font-size:15px}.hero .btn{width:100%}nav{column-gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="shape" d="M62 296C52 245 62 215 100 205L190 192C245 135 300 112 385 110L480 110C555 112 605 150 655 194L780 214C836 225 852 252 846 300L840 322L80 322C68 320 64 310 62 296Z"/>
+<clipPath id="cut"><use href="#shape"/></clipPath>
+<g id="wheel"><circle r="57" fill="#12232c"/><circle r="37" style="fill:var(--rim)"/><g stroke="#12232c" stroke-width="7"><path d="M0-34V34M-32-11 32 11M-32 11 32-11"/></g><circle r="10" style="fill:var(--rim)"/></g>
+<g id="car">
+<ellipse cx="455" cy="372" rx="420" ry="17" fill="#04293c" opacity=".38"/>
+<use href="#shape" style="fill:var(--body)"/>
+<g clip-path="url(#cut)"><path d="M40 268C300 284 600 284 870 262V330H40Z" style="fill:var(--shade)"/><path d="M96 215C300 200 600 200 800 224" fill="none" stroke-width="7" stroke-linecap="round" style="stroke:var(--shine)"/><circle cx="210" cy="318" r="70" fill="#0b1a22"/><circle cx="700" cy="318" r="70" fill="#0b1a22"/></g>
+<path d="M232 192C272 148 312 132 372 130L395 130 395 192ZM413 130L478 130C535 133 575 160 610 192L413 192Z" style="fill:var(--glass)"/>
+<path d="M300 184 338 138H358L322 184ZM470 184 498 138H514L492 184Z" style="fill:var(--shine)" opacity=".5"/>
+<path d="M404 196V312M612 196C628 230 620 262 606 312M286 196V262" fill="none" stroke="#0b1a22" stroke-width="3" opacity=".45"/>
+<path d="M345 226h34M550 226h34" stroke="#0b1a22" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+<path d="M600 196c-4-22 22-26 34-14l4 14Z" style="fill:var(--shade)"/>
+<path d="M786 226C822 232 838 246 842 262L800 256Z" fill="#fff3c4"/><path d="M64 226 98 222 94 252 60 254Z" fill="#ffb09f"/>
+<use href="#wheel" x="210" y="318"/><use href="#wheel" x="700" y="318"/>
+<g style="display:var(--mud,inline)" fill="#63452f"><g clip-path="url(#cut)"><path d="M50 262C100 236 130 276 172 250S260 238 292 272 360 300 410 276 480 262 520 286 590 246 640 252 740 232 770 262 830 250 870 276V340H50Z" opacity=".85"/><circle cx="330" cy="236" r="9"/><circle cx="352" cy="252" r="5"/><circle cx="520" cy="244" r="8"/><circle cx="752" cy="228" r="7"/><circle cx="140" cy="226" r="8"/><circle cx="450" cy="222" r="5"/></g><path d="M425 184C450 158 540 150 588 180L596 190H425ZM252 186C290 160 350 158 388 178V190H250Z" opacity=".45"/></g>
+</g></defs></svg>
+
+<header class="band top"><nav><a class="logo" href="#top" id="top">Пенка</a><a href="#book">Цены и запись</a><a href="#info">Адрес</a></nav>
+<div class="hero"><div><h1>Чистая машина ко времени, без очереди</h1><p>Выберите услугу и время, сразу увидите цену. Заявка уйдёт администратору в WhatsApp.</p><a class="btn" href="#book">Записаться на мойку</a></div>
+<div class="wash" id="wash"><svg class="car dirty" viewBox="0 60 900 340" role="img" aria-label="Красная машина: слева отмытая, справа в грязи"><ellipse cx="455" cy="370" rx="450" ry="28" style="fill:var(--floor)"/><use href="#car"/></svg><svg class="car clean" viewBox="0 60 900 340" aria-hidden="true"><ellipse cx="455" cy="370" rx="450" ry="28" style="fill:var(--floor)"/><use href="#car"/></svg>
+<div class="foam" aria-hidden="true"><svg viewBox="0 0 135 340"><g fill="#cdeafa"><circle cx="82" cy="70" r="30"/><circle cx="92" cy="150" r="36"/><circle cx="86" cy="232" r="38"/><circle cx="92" cy="302" r="34"/></g><g fill="#fff"><circle cx="66" cy="42" r="24"/><circle cx="56" cy="92" r="33"/><circle cx="74" cy="142" r="32"/><circle cx="50" cy="188" r="35"/><circle cx="76" cy="236" r="32"/><circle cx="52" cy="284" r="37"/><circle cx="86" cy="310" r="26"/><circle cx="22" cy="140" r="11"/><circle cx="118" cy="196" r="10"/><circle cx="104" cy="48" r="8"/><circle cx="16" cy="242" r="9"/></g></svg></div>
+<label for="wipe" style="bottom:4px">Потяните, чтобы отмыть</label><input type="range" id="wipe" min="0" max="100" value="46" style="position:absolute;bottom:32px"></div></div></header>
+
+<main><section class="band" id="book"><h2>Рассчитайте цену и запишитесь</h2>
+<form id="form"><div>
+<fieldset><legend>Кузов</legend><div class="opts" id="body"></div></fieldset>
+<fieldset><legend>Услуга</legend><div id="svc"></div></fieldset>
+<fieldset><legend>Добавить</legend><div class="opts" id="ext"></div></fieldset>
+<fieldset><legend>День</legend><div class="opts" id="day"></div></fieldset>
+<fieldset><legend>Время</legend><div class="opts" id="time"></div></fieldset>
+<div class="two"><label>Как к вам обращаться<input id="who" autocomplete="given-name" maxlength="40"></label><label>Марка и модель<input id="model" maxlength="50" placeholder="Например, Toyota Camry"></label></div>
+</div><aside><h3>Ваша запись</h3><p id="list"></p><div class="sum" id="sum" aria-live="polite"></div>
+<a class="btn" id="send" href="https://wa.me/" target="_blank" rel="noopener">Отправить в WhatsApp</a><button class="btn alt" type="button" id="copy">Скопировать заявку</button>
+<small id="note">WhatsApp откроется с готовым текстом. Запись действует после ответа администратора.</small></aside></form></section>
+
+<section class="band steps"><h2>Как проходит визит</h2><ol><li><h3>Администратор подтверждает время</h3><p>Если бокс занят, предложит ближайшее свободное.</p></li><li><h3>Вы приезжаете к своему часу</h3><p>Осматриваем машину вместе с вами и ещё раз называем цену.</p></li><li><h3>Проверяете и платите</h3><p>Если где-то осталась грязь, домоем сразу, до оплаты.</p></li></ol></section>
+
+<section class="band info" id="info"><div><h2>Адрес и часы</h2><dl><div><dt>Адрес</dt><dd id="addr"></dd></div><div><dt>Работаем</dt><dd id="hours"></dd></div><div><dt>Телефон</dt><dd><a id="tel"></a></dd></div></dl></div>
+<div><h2>Частые вопросы</h2><details open><summary>Можно приехать без записи?</summary><p>Да, если есть свободный бокс. По записи ждать не придётся.</p></details><details><summary>Что если я опаздываю?</summary><p>Напишите в WhatsApp. Подержим бокс 15 минут или перенесём запись.</p></details><details><summary>Почему цена может измениться?</summary><p>Из-за сильных загрязнений: битума, смолы, шерсти в салоне. Новую цену назовём до начала работы.</p></details></div></section></main>
+<footer class="band">Демонстрационный сайт. Название, цены, адрес, телефон и условия вымышлены.</footer>
+
+<script>
+// ===== НАСТРОЙКИ: меняйте только этот блок под клиента =====
+const SHOP={
+  whatsapp:'',                 // номер цифрами с кодом страны, напр. 77001234567. Пусто = WhatsApp спросит, кому отправить
+  phone:'+7 700 555 01 23',
+  address:'ул. Примерная, 10',
+  open:9, close:21,            // часы работы
+  currency:'₸',
+  bodies:['Седан, хэтчбек','Кроссовер','Внедорожник, минивэн'],
+  services:[                   // цены по порядку кузовов
+    ['Экспресс','20 минут. Бесконтактная мойка кузова, сушка',[3000,3500,4000]],
+    ['Комплекс','1 час. Кузов с ручной мойкой, пылесос, пластик и стёкла',[6000,7000,8500]],
+    ['Комплекс с воском','1,5 часа. Всё из комплекса, твёрдый воск на кузов',[11000,13000,15000]],
+    ['Химчистка салона','1 день. Сиденья, потолок, ковры, двери, сушка',[35000,40000,50000]]],
+  extras:[['Чернение шин',1000],['Багажник',1000],['Мойка двигателя',4000]]
+};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('ru-RU')+' '+SHOP.currency;
+const opt=(type,name,i,html,on)=>`<label class="opt"><input type="${type}" name="${name}" id="${name}-${i}" value="${i}"${on?' checked':''}><span>${html}</span></label>`;
+const now=new Date(),first=now.getHours()+1<SHOP.close?0:1;
+const days=[...Array(7)].map((_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+i+first));
+const dn=(d,i)=>i+first===0?'Сегодня':i+first===1?'Завтра':d.toLocaleDateString('ru-RU',{weekday:'long'}).replace(/^./,c=>c.toUpperCase());
+const dm=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const hrs=[...Array(SHOP.close-SHOP.open)].map((_,i)=>SHOP.open+i),hh=h=>String(h).padStart(2,'0')+':00';
+$('body').innerHTML=SHOP.bodies.map((b,i)=>opt('radio','kuzov',i,b,!i)).join('');
+$('svc').innerHTML=SHOP.services.map((s,i)=>opt('radio','usluga',i,`<b>${s[0]}</b><b class="pr"></b><small>${s[1]}</small>`,i===1)).join('');
+$('ext').innerHTML=SHOP.extras.map((e,i)=>opt('checkbox','dop',i,`${e[0]}<small>+ ${fmt(e[1])}</small>`)).join('');
+$('day').innerHTML=days.map((d,i)=>opt('radio','den',i,`${dn(d,i)}<small>${dm(d)}</small>`,!i)).join('');
+$('time').innerHTML=hrs.map((h,i)=>opt('radio','chas',i,hh(h))).join('');
+$('addr').textContent=SHOP.address;$('hours').textContent=`Каждый день, ${hh(SHOP.open)}–${hh(SHOP.close)}`;
+$('tel').textContent=SHOP.phone;$('tel').href='tel:'+SHOP.phone.replace(/[^+\d]/g,'');
+const val=n=>+document.querySelector(`[name=${n}]:checked`).value;
+let text='';
+function draw(){
+  const b=val('kuzov'),s=SHOP.services[val('usluga')],d=val('den'),t=new Date();
+  document.querySelectorAll('.pr').forEach((e,i)=>e.textContent=fmt(SHOP.services[i][2][b]));
+  const slots=[...document.querySelectorAll('[name=chas]')];
+  slots.forEach((e,i)=>e.disabled=days[d].toDateString()===t.toDateString()&&hrs[i]<=t.getHours());
+  if(!slots.some(e=>e.checked&&!e.disabled)){const f=slots.find(e=>!e.disabled);if(f)f.checked=true}
+  const ex=SHOP.extras.filter((_,i)=>$('dop-'+i).checked),sum=s[2][b]+ex.reduce((a,e)=>a+e[1],0);
+  const when=`${dn(days[d],d)}, ${dm(days[d])}, ${hh(hrs[val('chas')])}`,what=[s[0],...ex.map(e=>e[0])].join(', ');
+  $('list').textContent=`${what}\n${SHOP.bodies[b]}\n${when}`;$('sum').textContent=fmt(sum);
+  const who=$('who').value.trim(),m=$('model').value.trim();
+  text=['Здравствуйте! Хочу записаться на мойку.',`Услуга: ${what}`,`Машина: ${m?m+' ('+SHOP.bodies[b].toLowerCase()+')':SHOP.bodies[b]}`,`Когда: ${when}`,`Цена на сайте: ${fmt(sum)}`,who&&`Имя: ${who}`].filter(Boolean).join('\n');
+  $('send').href=`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+$('form').addEventListener('input',draw);$('form').addEventListener('submit',e=>e.preventDefault());
+$('wipe').addEventListener('input',e=>$('wash').style.setProperty('--p',e.target.value+'%'));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('copy').textContent='Скопировано'}catch{$('copy').textContent='Не удалось скопировать'}setTimeout(()=>$('copy').textContent='Скопировать заявку',2000)});
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
